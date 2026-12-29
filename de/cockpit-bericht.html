@@ -412,6 +412,24 @@
     .divider { height: 1px; background: #e8ecf0; margin: 8px 0 20px; }
       h2, h3, .section-card { scroll-margin-top: 64px; }
     .hero-sub a { color:#fff; }
+  
+    /* Meescrollende inhoudsopgave */
+    .toc-up { display:none; }
+    @media screen and (min-width: 1100px) {
+      .with-side { max-width:1240px; display:grid; grid-template-columns:270px minmax(0,1fr); gap:24px; align-items:start; }
+      .with-side .toc-card { position:sticky; top:68px; max-height:calc(100vh - 84px); overflow-y:auto; margin:0; padding:20px 18px; }
+      .with-side .toc-card ol { grid-template-columns:1fr; }
+    }
+    @media screen and (max-width: 1099px) {
+      .toc-up { display:block; position:fixed; right:16px; bottom:16px; background:#1a5068; color:#fff; border-radius:100px; padding:8px 16px; font-size:8.5pt; font-weight:600; text-decoration:none; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+    }
+    .toc-card a.current { color:#f04e60; font-weight:700; }
+    @media print { .toc-up { display:none; } }
+      figure.shot { margin:18px 0 6px; }
+    figure.shot img { display:block; width:100%; height:auto; border:1px solid #e0e4e8; border-radius:8px; }
+    figure.shot figcaption { font-size:8pt; color:#888; margin-top:6px; }
+    figure.shot.narrow { max-width:280px; }
+    figure.shot.narrow img { border:0; }
   </style>
 </head>
 <body>
@@ -451,12 +469,12 @@
     <h1>Cockpit-Bericht</h1>
     <p class="hero-sub">Definitionen und Erläuterungen zu allen Seiten des Berichts.</p>
   </div>
-  <div class="main-wrap">
-    <div class="toc-card">
+  <div class="main-wrap with-side">
+    <div class="toc-card" id="inhalt">
       <div class="toc-title">Inhaltsverzeichnis</div>
       <ol><li><a href="#einfuehrung">Über diesen Bericht</a></li><li><a href="#definitionen">Definitionen</a></li><li><a href="#filtermenue">Das Filtermenü</a></li><li><a href="#schwerpunkte">Schwerpunkte (Focus Points)</a></li><li><a href="#schwerpunkte-kandidaten">Schwerpunkte Kandidaten</a></li><li><a href="#schwerpunkte-matches">Schwerpunkte Matches</a></li><li><a href="#schwerpunkte-vakanzen">Schwerpunkte Vakanzen &amp; Veröffentlichungen</a></li><li><a href="#schwerpunkte-vertrieb">Schwerpunkte Vertrieb</a></li><li><a href="#ereignisse">(Geplante) Ereignisse</a></li><li><a href="#funnels">Funnels</a></li><li><a href="#aktive-vakanzen-seite">Seite Aktive Vakanzen</a></li><li><a href="#aktive-matches-seite">Seite Aktive Matches</a></li><li><a href="#abgelehnte-matches">Abgelehnte Matches</a></li><li><a href="#aktive-vorschlaege-seite">Seite Aktive Vorschläge</a></li><li><a href="#verteilung">Verteilung nach Kandidaten &amp; Matches</a></li><li><a href="#aufgaben">Aufgaben</a></li><li><a href="#reaktionszeit">Reaktionszeit</a></li><li><a href="#kontaktmomente">Kontaktmomente</a></li><li><a href="#nachrichten">Nachrichten</a></li><li><a href="#anreicherung-berufsbezeichnung">Anreicherung Berufsbezeichnung</a></li><li><a href="#kandidaten-pro-berufsbezeichnung">Kandidaten pro Berufsbezeichnung</a></li></ol>
     </div>
-
+    <div>
     <div class="section-card" id="einfuehrung">
       <h2 class="no-break"><span class="sec-num">1</span> Über diesen Bericht</h2>
       <div class="divider"></div>
@@ -472,13 +490,13 @@
     <div class="section-card" id="filtermenue">
       <h2 class="no-break"><span class="sec-num">3</span> Das Filtermenü</h2>
       <div class="divider"></div>
-      <p>Das Filtermenü finden Sie oben rechts auf jeder Seite. Sie können immer nach <strong>Abteilung</strong> und <strong>Benutzer</strong> filtern.</p><p>Für den Zeitraum gibt es Optionen wie dieser Monat, letzter Monat, dieses Kalenderjahr, diese Woche, letzte Woche und weitere zurückliegende Wochen.</p><p>Weitere Filter hängen von der jeweiligen Seite ab.</p>
+      <p>Das Filtermenü finden Sie oben rechts auf jeder Seite. Sie können immer nach <strong>Abteilung</strong> und <strong>Benutzer</strong> filtern.</p><p>Den Zeitraum wählen Sie nach Monat oder Woche, zum Beispiel Dieser Monat, Letzter Monat, Dieses Kalenderjahr, Letzte 12 Monate oder Letztes Kalenderjahr. Mit der Option <strong>Sonstige</strong> legen Sie selbst einen Zeitraum fest.</p><p>Weitere Filter hängen von der jeweiligen Seite ab.</p><figure class="shot narrow"><img src="img/filtermenue.png" width="329" height="501" alt="Filtermenü" /><figcaption>Beispiel mit Demodaten</figcaption></figure>
     </div>
 
     <div class="section-card" id="schwerpunkte">
       <h2 class="no-break"><span class="sec-num">4</span> Schwerpunkte (Focus Points)</h2>
       <div class="divider"></div>
-      <p>Der Bericht öffnet mit den Schwerpunkten Ihres Recruitmentprozesses. Es gibt fünf Ansichten: die wichtigsten Schwerpunkte, Kandidaten, Matches, Vakanzen &amp; Veröffentlichungen und Vertrieb. Alle lassen sich nach <strong>Abteilung</strong>, <strong>Benutzer</strong> und <strong>Woche</strong> filtern.</p><h3 id="erstgespraeche-vorstellungsgespraeche">Erstgespräche &amp; Vorstellungsgespräche</h3><p>Beide Kennzahlen basieren auf den Terminen, die Benutzer beim Match einplanen, sobald sie diesen Status wählen. Dabei wird nach Datum und Uhrzeit gefragt. Auch Termine in der Zukunft werden mitgezählt.</p><h3 id="aktive-vorschlaege">Aktive Vorschläge</h3><p>Kandidaten, die Kontaktpersonen vorgeschlagen wurden, sowie Vakanzen oder Veröffentlichungen, die Kandidaten vorgeschlagen wurden.</p><h3 id="platzierungen">Platzierungen</h3><p>Alle Matches, die im gewählten Zeitraum auf den Status <strong>Platziert</strong> (oder vergleichbar) gesetzt wurden.</p>
+      <p>Der Bericht öffnet mit den Schwerpunkten Ihres Recruitmentprozesses. Es gibt fünf Ansichten: die wichtigsten Schwerpunkte, Kandidaten, Matches, Vakanzen &amp; Veröffentlichungen und Vertrieb. Alle lassen sich nach <strong>Abteilung</strong>, <strong>Benutzer</strong> und <strong>Woche</strong> filtern.</p><figure class="shot"><img src="img/schwerpunkte.png" width="1000" height="832" alt="Seite Schwerpunkte, Ansicht Hauptfokus" /><figcaption>Beispiel mit Demodaten</figcaption></figure><h3 id="erstgespraeche-vorstellungsgespraeche">Erstgespräche &amp; Vorstellungsgespräche</h3><p>Beide Kennzahlen basieren auf den Terminen, die Benutzer beim Match einplanen, sobald sie diesen Status wählen. Dabei wird nach Datum und Uhrzeit gefragt. Auch Termine in der Zukunft werden mitgezählt.</p><h3 id="aktive-vorschlaege">Aktive Vorschläge</h3><p>Kandidaten, die Kontaktpersonen vorgeschlagen wurden, sowie Vakanzen oder Veröffentlichungen, die Kandidaten vorgeschlagen wurden.</p><h3 id="platzierungen">Platzierungen</h3><p>Alle Matches, die im gewählten Zeitraum auf den Status <strong>Platziert</strong> (oder vergleichbar) gesetzt wurden.</p>
     </div>
 
     <div class="section-card" id="schwerpunkte-kandidaten">
@@ -514,19 +532,19 @@
     <div class="section-card" id="funnels">
       <h2 class="no-break"><span class="sec-num">10</span> Funnels</h2>
       <div class="divider"></div>
-      <p>Die Funnels zeigen, wie Matches bis zur Platzierung weitergehen und wie viele je Phase wegfallen. Es gibt zwei Seiten:</p><ul><li><strong>Funnel nach Erstellungsdatum:</strong> nur Matches, die im gewählten Zeitraum erstellt wurden.</li><li><strong>Funnel nach Änderungsdatum:</strong> alle Matches, deren Status sich im gewählten Zeitraum geändert hat.</li></ul><p>Jede Seite zeigt den Funnel zweimal (Funnel A und Funnel B). So können Sie Zeiträume, Abteilungen, Benutzer oder Match-Typen direkt vergleichen.</p><p>Filter: Zeitraum, Abteilung, Benutzer, Unternehmen, Vakanz und Match-Typ.</p><p>Auf der Seite nach Änderungsdatum zeigen Visuals unter den Funnels, welche Matches im gewählten Zeitraum erstellt wurden und welche davor.</p>
+      <p>Die Funnels zeigen, wie Matches bis zur Platzierung weitergehen und wie viele je Phase wegfallen. Es gibt zwei Seiten:</p><ul><li><strong>Funnel nach Erstellungsdatum:</strong> nur Matches, die im gewählten Zeitraum erstellt wurden.</li><li><strong>Funnel nach Änderungsdatum:</strong> alle Matches, deren Status sich im gewählten Zeitraum geändert hat.</li></ul><p>Jede Seite zeigt den Funnel zweimal (Funnel A und Funnel B). So können Sie Zeiträume, Abteilungen, Benutzer oder Match-Typen direkt vergleichen.</p><p>Filter: Zeitraum, Abteilung, Benutzer, Unternehmen, Vakanz und Match-Typ.</p><p>Auf der Seite nach Änderungsdatum zeigen Visuals unter den Funnels, welche Matches im gewählten Zeitraum erstellt wurden und welche davor.</p><figure class="shot"><img src="img/funnel.png" width="1000" height="832" alt="Funnel nach Erstellungsdatum" /><figcaption>Beispiel mit Demodaten</figcaption></figure>
     </div>
 
     <div class="section-card" id="aktive-vakanzen-seite">
       <h2 class="no-break"><span class="sec-num">11</span> Seite Aktive Vakanzen</h2>
       <div class="divider"></div>
-      <p>Oben sehen Sie, wie lange es durchschnittlich bis zur ersten Platzierung gedauert hat, auf Basis der letzten sechs Kalendermonate.</p><p>Darunter stehen alle aktiven Vakanzen mit:</p><ul><li>Benutzer, der die Vakanz angelegt hat</li><li>Bezeichnung der Vakanz</li><li>Anzahl benötigter Matches</li><li>Anzahl realisierter Matches</li><li>Anzahl neuer Bewerbungen</li><li>Anzahl aktiver Matches</li><li>Anzahl abgelehnter Matches</li><li>Anzahl Platzierungen</li><li>Anzahl Tage, die die Vakanz offen ist</li></ul><p>Sie können nach Status der Vakanz und nach Unternehmen filtern.</p>
+      <p>Oben sehen Sie, wie lange es durchschnittlich bis zur ersten Platzierung gedauert hat, auf Basis der letzten sechs Kalendermonate.</p><p>Darunter stehen alle aktiven Vakanzen mit:</p><ul><li>Benutzer, der die Vakanz angelegt hat</li><li>Bezeichnung der Vakanz</li><li>Anzahl benötigter Matches</li><li>Anzahl realisierter Matches</li><li>Anzahl neuer Bewerbungen</li><li>Anzahl aktiver Matches</li><li>Anzahl abgelehnter Matches</li><li>Anzahl Platzierungen</li><li>Anzahl Tage, die die Vakanz offen ist</li></ul><p>Sie können nach Status der Vakanz und nach Unternehmen filtern.</p><figure class="shot"><img src="img/aktive-vakanzen.png" width="1000" height="782" alt="Seite Aktive Vakanzen" /><figcaption>Beispiel mit Demodaten</figcaption></figure>
     </div>
 
     <div class="section-card" id="aktive-matches-seite">
       <h2 class="no-break"><span class="sec-num">12</span> Seite Aktive Matches</h2>
       <div class="divider"></div>
-      <p>Oben zeigen zwei Visuals, wie lange die aktiven Matches schon laufen und in welchem Status sie sind. Ein Klick auf einen Zeitraum oder Status filtert die Visuals.</p><p>Darunter sehen Sie je Abteilung oder Benutzer die Anzahl aktiver Matches. Mit den Schaltflächen rechts wechseln Sie zwischen beiden.</p><p>Die Tabelle lässt sich nach Status des Matches, Status der Vakanz und <a href="#abgelaufener-match">abgelaufen</a> filtern.</p>
+      <p>Oben zeigen zwei Visuals, wie lange die aktiven Matches schon laufen und in welchem Status sie sind. Ein Klick auf einen Zeitraum oder Status filtert die Visuals.</p><p>Darunter sehen Sie je Abteilung oder Benutzer die Anzahl aktiver Matches. Mit den Schaltflächen rechts wechseln Sie zwischen beiden.</p><p>Die Tabelle lässt sich nach Status des Matches, Status der Vakanz und <a href="#abgelaufener-match">abgelaufen</a> filtern.</p><figure class="shot"><img src="img/aktive-matches.png" width="1000" height="703" alt="Seite Aktive Matches" /><figcaption>Beispiel mit Demodaten</figcaption></figure>
     </div>
 
     <div class="section-card" id="abgelehnte-matches">
@@ -583,6 +601,7 @@
       <p>Anzahl der Kandidaten je Berufsbezeichnung. So sehen Sie, wie Ihr Kandidatenbestand zusammengesetzt ist und wo Chancen liegen.</p>
     </div>
 
+    </div>
   </div>
   <footer class="site-footer">
     <div class="logo-wrap"><svg id="ft-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1820.95 377.9" style="height:28px;width:auto;">
@@ -615,5 +634,28 @@
     <span>Cockpit-Bericht &nbsp;·&nbsp; Version 1.0 — Dezember 2026</span>
     <a href="https://support.recruitnow.nl">support.recruitnow.nl</a>
   </footer>
+  <a class="toc-up" href="#inhalt">&uarr; Inhalt</a>
+  <script>
+    (function () {
+      var card = document.querySelector('.toc-card');
+      var links = [].slice.call(card.querySelectorAll('a'));
+      var targets = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
+      var active;
+      function update() {
+        var i = 0;
+        targets.forEach(function (t, n) { if (t.getBoundingClientRect().top <= 120) i = n; });
+        if (window.innerHeight + window.pageYOffset >= document.body.scrollHeight - 2) i = targets.length - 1;
+        if (links[i] === active) return;
+        if (active) active.classList.remove('current');
+        active = links[i];
+        active.classList.add('current');
+        var top = active.offsetTop - card.clientHeight / 2;
+        card.scrollTop = Math.max(0, top);
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
 </body>
 </html>

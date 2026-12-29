@@ -412,6 +412,24 @@
     .divider { height: 1px; background: #e8ecf0; margin: 8px 0 20px; }
       h2, h3, .section-card { scroll-margin-top: 64px; }
     .hero-sub a { color:#fff; }
+  
+    /* Meescrollende inhoudsopgave */
+    .toc-up { display:none; }
+    @media screen and (min-width: 1100px) {
+      .with-side { max-width:1240px; display:grid; grid-template-columns:270px minmax(0,1fr); gap:24px; align-items:start; }
+      .with-side .toc-card { position:sticky; top:68px; max-height:calc(100vh - 84px); overflow-y:auto; margin:0; padding:20px 18px; }
+      .with-side .toc-card ol { grid-template-columns:1fr; }
+    }
+    @media screen and (max-width: 1099px) {
+      .toc-up { display:block; position:fixed; right:16px; bottom:16px; background:#1a5068; color:#fff; border-radius:100px; padding:8px 16px; font-size:8.5pt; font-weight:600; text-decoration:none; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+    }
+    .toc-card a.current { color:#f04e60; font-weight:700; }
+    @media print { .toc-up { display:none; } }
+      figure.shot { margin:18px 0 6px; }
+    figure.shot img { display:block; width:100%; height:auto; border:1px solid #e0e4e8; border-radius:8px; }
+    figure.shot figcaption { font-size:8pt; color:#888; margin-top:6px; }
+    figure.shot.narrow { max-width:280px; }
+    figure.shot.narrow img { border:0; }
   </style>
 </head>
 <body>
@@ -451,12 +469,12 @@
     <h1>Marketing-Bericht</h1>
     <p class="hero-sub">Woher Ihre Bewerbungen und Vermittlungen kommen.</p>
   </div>
-  <div class="main-wrap">
-    <div class="toc-card">
+  <div class="main-wrap with-side">
+    <div class="toc-card" id="inhalt">
       <div class="toc-title">Inhaltsverzeichnis</div>
       <ol><li><a href="#ueberblick">Aufbau des Berichts</a></li><li><a href="#uebersichtsseite">Übersichtsseite</a></li><li><a href="#bewerbungen">Bewerbungen, verwandte Matches und Vermittlungen</a></li><li><a href="#einschreibungen-leads">Einschreibungen und Leads</a></li><li><a href="#folgeaktionen">Folgeaktionen</a></li><li><a href="#alle-leistungen">Alle Leistungen</a></li><li><a href="#voraussetzungen">Voraussetzungen</a></li><li><a href="#hinweise">Wichtige Hinweise</a></li></ol>
     </div>
-
+    <div>
     <div class="section-card" id="ueberblick">
       <h2 class="no-break"><span class="sec-num">1</span> Aufbau des Berichts</h2>
       <div class="divider"></div>
@@ -505,6 +523,7 @@
       <ul><li>Daten werden erst ab der Anpassung im Google Tag Manager erfasst. Frühere Bewerbungen sind nicht enthalten.</li><li>Besucher können Cookies ablehnen oder blockieren. Diese Bewerbungen können nicht gemessen werden; erfahrungsgemäß betrifft das etwa 5 bis 10 % der Besucher.</li></ul>
     </div>
 
+    </div>
   </div>
   <footer class="site-footer">
     <div class="logo-wrap"><svg id="ft-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1820.95 377.9" style="height:28px;width:auto;">
@@ -537,5 +556,28 @@
     <span>Marketing-Bericht &nbsp;·&nbsp; Version 1.0 — Dezember 2026</span>
     <a href="https://support.recruitnow.nl">support.recruitnow.nl</a>
   </footer>
+  <a class="toc-up" href="#inhalt">&uarr; Inhalt</a>
+  <script>
+    (function () {
+      var card = document.querySelector('.toc-card');
+      var links = [].slice.call(card.querySelectorAll('a'));
+      var targets = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
+      var active;
+      function update() {
+        var i = 0;
+        targets.forEach(function (t, n) { if (t.getBoundingClientRect().top <= 120) i = n; });
+        if (window.innerHeight + window.pageYOffset >= document.body.scrollHeight - 2) i = targets.length - 1;
+        if (links[i] === active) return;
+        if (active) active.classList.remove('current');
+        active = links[i];
+        active.classList.add('current');
+        var top = active.offsetTop - card.clientHeight / 2;
+        card.scrollTop = Math.max(0, top);
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
 </body>
 </html>
